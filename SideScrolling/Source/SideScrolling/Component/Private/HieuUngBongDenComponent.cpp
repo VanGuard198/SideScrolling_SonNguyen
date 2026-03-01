@@ -2,6 +2,8 @@
 
 
 #include "SideScrolling/Component/Public/HieuUngBongDenComponent.h"
+#include "Components/LightComponent.h"
+#include "Components/LocalLightComponent.h"
 
 
 // Sets default values for this component's properties
@@ -19,9 +21,11 @@ UHieuUngBongDenComponent::UHieuUngBongDenComponent()
 void UHieuUngBongDenComponent::BeginPlay()
 {
 	Super::BeginPlay();
-
-	// ...
 	
+	if (const AActor* Owner = GetOwner())
+	{
+		OwnerHieuUngBongDen = Owner->FindComponentByClass<ULightComponent>();
+	}
 }
 
 
@@ -32,5 +36,16 @@ void UHieuUngBongDenComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 
 	// ...
+}
+
+void UHieuUngBongDenComponent::ChucNangThayDoiDen(float CuongDoDen, float FallOfMoi, FLinearColor MauMoi)
+{
+	OwnerHieuUngBongDen->SetIntensity(CuongDoDen);
+	OwnerHieuUngBongDen->SetLightColor(MauMoi);
+	
+	if (ULocalLightComponent* LightLocal = Cast<ULocalLightComponent>(OwnerHieuUngBongDen))
+	{
+		LightLocal->SetAttenuationRadius(FallOfMoi);
+	}
 }
 

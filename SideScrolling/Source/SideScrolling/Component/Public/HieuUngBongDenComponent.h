@@ -19,9 +19,16 @@ public:
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
+	
+	UPROPERTY(BlueprintReadOnly, VisibleAnywhere = HieuUngDen)
+	ULightComponent* OwnerHieuUngBongDen;
 
 public:
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType,
 	                           FActorComponentTickFunction* ThisTickFunction) override;
+	
+	UFUNCTION(BlueprintCallable, Category = HieuUngDen)
+	void ChucNangThayDoiDen(float CuongDoDen, float FallOfMoi, FLinearColor MauMoi);
+	
 };
