@@ -1,7 +1,8 @@
-// Fill out your copyright notice in the Description page of Project Settings.
+﻿// Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "HieuUngBongDenComponent.h"
+#include "SideScrolling/Component/Public/HieuUngBongDenComponent.h"
+
 
 // Sets default values for this component's properties
 UHieuUngBongDenComponent::UHieuUngBongDenComponent()
@@ -25,7 +26,8 @@ void UHieuUngBongDenComponent::BeginPlay()
 
 
 // Called every frame
-void UHieuUngBongDenComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
+void UHieuUngBongDenComponent::TickComponent(float DeltaTime, ELevelTick TickType,
+                                             FActorComponentTickFunction* ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 
